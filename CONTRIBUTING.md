@@ -1,215 +1,180 @@
 # Contributing to RIOT
+[contributing]: #contributing
 
-Thank you for your interest in contributing to RIOT! There are many ways to
-contribute, and we appreciate all of them. You can jump to the major sections
-of this document using the following links:
+Welcome to RIOT's contributor guide! This document will guide you through the
+process of contributing to RIOT.
 
-* [Getting Started][getting-started]
-* [Bug Reports and Feature Requests][issues]
-* [Contributing code][contributing-code]
-* [Writing Documentation][writing-documentation]
-* [Working with Git][working with git]
-* [Mediate Conflicts][mediate-conflicts]
-* [Extractive Contributions][extractive-contributions]
+First of all, thanks a lot for taking the time to contribute to RIOT! We are
+always happy to see new contributors and will do our best to help you getting
+your contributions integrated.
 
-If you have questions, please write a post over at our [forum] or chat on
-`#riot-os:matrix.org` on [Matrix].
+Please make sure you read and adhere to our [Code of Conduct][code-of-conduct].
 
-As a reminder, all contributors are expected to follow our
-[Code of Conduct](https://guide.riot-os.org/general/code_of_conduct/).
+RIOT is an open-source project and welcomes contributions from anyone.
+Contributions can come in various shapes:
 
-[forum]: https://forum.riot-os.org
-[Matrix]: https://matrix.to/#/#riot-os:matrix.org
+- [Reporting bugs][bug-reports-and-feature-requests]
+- [Suggesting features][bug-reports-and-feature-requests]
+- [Contributing code][contributing-code]
+- [Writing Documentation][writing-documentation]
+
+[code-of-conduct]: https://guide.riot-os.org/general/code_of_conduct/
 
 ## Getting Started
-[getting-started]: #getting-started
-If you are just beginning to work with RIOT you might first want to read our
-[guide] and [API documentation]. Especially the following sections might be of
-interest to you
 
-- [Getting Started](https://guide.riot-os.org/getting-started/installing/)
-- [Creating modules](https://guide.riot-os.org/advanced_tutorials/creating_modules/)
-- [Creating an application](https://guide.riot-os.org/advanced_tutorials/creating_application/)
+If you are new to RIOT, we recommend to start by reading the
+[Getting Started][getting-started] guide. It will guide you through the process
+of setting up your development environment and building your first RIOT
+application.
 
-[guide]: https://guide.riot-os.org
-[API documentation]: https://api.riot-os.org
+[getting-started]: https://guide.riot-os.org/getting_started/
 
 ## Bug reports and feature requests
-[issues]: #bug-reports-and-feature-requests
-Both bug reports and feature request, big or small, are welcome.
+[bug-reports-and-feature-requests]: #bug-reports-and-feature-requests
 
-Before submitting a feature request, please check if an [open issue][existing-feature-request]
-already exists. If this is not the case, [submit a feature request][feature-request].
-Describe your use case, why you need this feature and why this feature is important for RIOT.
+For bug reports and feature requests, please use the [RIOT issue tracker][riot-issues]
+on GitHub.
 
-Before filing a bug report, please check if an [open issue][existing-bug]
-already exists. If this is not the case, [submit a new bug report][bug-report].
-If you're not sure if something is a bug or not, feel free to file a bug report anyway.
+When reporting a bug, please make sure to provide as much information as
+possible, including:
 
-**If you believe reporting your bug publicly represents a security risk to
-RIOT users, please send an email describing the bug to <security@riot-os.org>**.
-We would appreciate waiting for a 6 months grace period before reporting it on
-public channels, to allow us adequate time to release the fix.
+- A clear and descriptive title
+- The version of RIOT you are using (or the commit hash if you are running on
+  master)
+- The hardware and OS you are using (including the board, CPU, toolchain, etc.)
+- A step-by-step description of how to reproduce the issue
+- The expected behavior and what actually happened
+- Any relevant logs or error messages
 
-[bug reports]: https://github.com/RIOT-OS/RIOT/issues/new?template=bug_report.md
-[feature requests]: https://github.com/RIOT-OS/RIOT/issues/new?template=feature_request.md
+For feature requests, please provide a clear and concise description of the
+feature you would like to see, why it would be useful, and any relevant context
+or background information.
 
-[existing-feature-request]: https://github.com/RIOT-OS/RIOT/issues?q=state:open+type:issue+label:"Type:+new+feature"
-[feature-request]: https://github.com/RIOT-OS/RIOT/issues/new?template=feature_request.md&title=Feature+Request:
-[existing-bug]: https://github.com/RIOT-OS/RIOT/issues?q=state:open+type:issue+label:"Type:+bug"
-[bug-report]: https://github.com/RIOT-OS/RIOT/issues/new?template=bug_report.md&title=Bug:
+Before opening a new issue, please search the issue tracker to see if the issue
+or feature has already been reported or requested.
+
+***Note:*** If you suspect a security vulnerability, please do **NOT** open an
+issue on the issue tracker. Instead, please report it via our responsible disclosure
+process by sending an email to [security@riot-os.org][email-security]. We will
+then work with you to resolve the issue confidentially. The security team will
+handle the report with high priority and keep you informed about the progress.
+We kindly ask you to give us a grace period of up to 6 months to fix the issue
+before disclosing it publicly.
+
+[riot-issues]: https://github.com/RIOT-OS/RIOT/issues
+[email-security]: mailto:security@riot-os.org
 
 ## Contributing code
 [contributing-code]: #contributing-code
-If you think your work should be integrated in the main RIOT repository, take
-the following steps:
 
-  1. Fork the RIOT git repository (if you haven't done this already).
-  1. Create a branch for your contribution.
-  1. Make sure your code is in compliance with RIOT's [coding conventions].
-  1. Make commits. Make sure to follow RIOT's [commit conventions].
-  1. Push this branch to your fork on GitHub.
-  1. Open a [pull request][open-a-pull-request]. See [pull requests].
-  1. RIOT maintainers will set [labels] and provide feedback.
-  1. Address this feedback. See [working with git].
-  1. Your code is merged in RIOT master branch when it passes review.
+Contributions to RIOT are submitted via [GitHub Pull Requests][pull-requests].
+
+To propose code changes to the main RIOT repository, follow this workflow:
+
+1. **Fork and branch**: Fork the repository on GitHub and create a dedicated branch off `master` (see [Work on branches][work-on-branches]).
+2. **Implement and format**: Write your code adhering to RIOT [Coding conventions][coding-conventions] (`make uncrustify-check`).
+3. **Verify locally**: Build and run relevant tests and static checks (`make static-test`).
+4. **Commit**: Format commit headers and messages according to [Commit conventions][commit-conventions].
+5. **Open a PR**: Push your branch to GitHub and open a [Pull Request][pull-requests].
+6. **Iterate on review**: Address reviewer feedback using `--fixup` commits (see [Working with Git][working with git]).
+7. **Merge**: Once approved and squashed upon maintainer request, your PR will be merged into `master`.
 
 Be sure to read the [general tips] below.
 If you are using AI tools, please also read [our AI Policy][ai-policy].
 
-[open-an-issue]: https://github.com/RIOT-OS/RIOT/issues?q=state:open+type:issue+label:"Type:+bug"
-[labels]: https://github.com/RIOT-OS/RIOT/wiki/RIOT%27s-labeling-system
-[open-a-pull-request]: https://help.github.com/articles/using-pull-requests
-[ai-policy]: https://doc.riot-os.org/general/ai_policy
+[pull-requests]: https://github.com/RIOT-OS/RIOT/pulls
+[general tips]: #general-tips
+[ai-policy]: https://guide.riot-os.org/general/ai_policy/
 
 ### General Tips
-[general tips]: #general-tips
-From experience, the following recommendations help to get a software
-contribution into RIOT master faster:
+[general-tips]: #general-tips
 
-- **Ask around for help!** Either offline or through one of our communication
-  channels (see above). The earlier you check your feature design with other
-  people, the less likely it is that it is denied during the review process.
-- **Verify your concept early!** If you work on your own until the code
-  *looks* good enough to show publicly, you might miss some design flaws others
-  might have spotted earlier.
-- **Keep it simple!** Try to use what is already there and don't change existing
-  APIs if not absolutely necessary.
-- **Keep it small!** A PR with >1000 lines of changes will very likely make
-  even the most active reviewer put your review on their long to-do list.
-- **Keep it modular!** Make extensions to a feature or new features for a
-  platform optionally to use.
-- **Provide tests!** They should be comprehensible and easy to be executed.
-  Alternatively comprehensive testing procedures should be provided with your
-  pull request.
+- Keep your changes small and focused. Smaller changes are easier to review and
+  more likely to be accepted quickly.
+- Follow our [Coding conventions][coding-conventions].
+- Make sure your code compiles and passes all tests.
+- Write tests for your changes.
+- Document your code.
+- Write meaningful commit messages. See [Commit conventions][commit-conventions].
+- Be patient and responsive to review comments.
+
+### Running tests (`native`)
+[running-tests]: #running-tests
+
+Before submitting a Pull Request, you should always test your changes locally.
+The easiest way to test your changes is to run the tests on the `native` board.
+The `native` board allows you to run RIOT as a standard user process on your
+host computer (Linux, macOS, BSD).
+
+To run the automated tests on `native`, execute the following command from the
+root of the RIOT repository:
+
+```shell
+make -C tests/unittests test-native
+```
+
+To run a specific test application on `native`:
+
+```shell
+make -C tests/sys/shell/ all test
+```
+
+You should also run the static code checks to verify code style and detect
+common issues:
+
+```shell
+make static-test
+```
 
 ### Coding conventions
-[coding conventions]: #coding-conventions
+[coding-conventions]: #coding-conventions
 
-RIOT has extensive [coding conventions][coding-conventions].
-It is possible to check if your code follows these conventions:
+RIOT has a set of coding conventions that all code must adhere to. The coding
+conventions are documented in the [Coding conventions guide][coding-conventions-guide].
 
-* You can [uncrustify] `.c` and `.h` files:
+To automatically check and format your code according to the RIOT coding
+conventions, you can use the `uncrustify` tool:
 
-  ```shell
-  uncrustify -c $RIOTBASE/uncrustify-riot.cfg --no-backup <your file>
-  ```
+```shell
+make uncrustify-check
+```
 
-  **Note**: The `--no-backup` flag makes uncrustify *replace* the current file
-   with a formatted version.
+To automatically format modified files:
 
-* RIOT provides static test tools to verify the quality of changes (cppcheck,
-  trailing whitespaces, documentation, etc). These tools are wrapped in a
-  single `make` target: `static-test`.
+```shell
+make uncrustify
+```
 
-  *Watch out:* the command below will rebase your branch on your master branch,
-  so make sure they can be rebased (e.g. there's no potential conflict).
-
-  ```shell
-  make static-test
-  ```
-
-  Use it before opening a PR to perform last time checks.
-
-[coding-conventions]: https://guide.riot-os.org/c_tutorials/coding_conventions/
+[coding-conventions-guide]: https://guide.riot-os.org/c_tutorials/coding_conventions/
 
 ### Commit conventions
-[commit conventions]: #commit-conventions
+[commit-conventions]: #commit-conventions
 
-* Each commit should target changes of specific parts/modules of RIOT. The
-  commits use the following pattern:
+Commit messages should follow the standard RIOT format:
 
-  ```text
-  area of code: description of changes
-  ```
+```text
+<area of code>: <imperative summary of change>
 
-  You can use multi-line commit messages if you want to detail more the
-  changes.
-  For example:
+<optional detailed description>
+```
 
-  ```text
-  periph/timer: Document that set_absolute is expected to wrap
-
-  Most timers are implemented this way already, and keeping (documenting)
-  it that way allows the generic timer_set implementation to stay as
-  simple as it is.
-  ```
-
-* The commit message is automatically checked by the static tests for keywords
-  that prevent a merge, for example "fixup" or "DONOTMERGE". The full list
-  of these keywords is stored in `dist/tools/pr_check/no_merge_keywords`.
+- `<area of code>` specifies the part of the codebase affected by the commit
+  (e.g., `drivers/sx127x`, `sys/net`, `cpu/stm32`).
+- The summary should be concise, written in the imperative mood ("add", "fix",
+  "remove", not "added", "fixing", "removes"), and should not end with a period.
+- Do not use no-merge keywords such as `fixup`, `squash`, or `DONOTMERGE` in
+  final commit messages.
 
 ### Pull Requests
-[pull requests]: #pull-requests
+[pull-requests-workflow]: #pull-requests
 
-GitHub's Pull Request (PR) feature is the primary mechanism used to make
-contributions to the RIOT codebase. GitHub itself has some great documentation
-on [using the Pull Request feature][about-pull-requests].
-We use the [fork and pull model][development-models], where contributors push
-changes to their personal fork and create pull requests to bring those changes
-into the source repository.
+When opening a Pull Request:
 
-* Before opening a new Pull Request, have a look at
-  [existing ones][existing-pull-requests]. Maybe someone has already opened one
-  about the same thing. If it's the case, you might be able to help with the
-  contribution. Just comment on the PR and ask. Include closed PR's in your
-  search, as previous work might have been closed for lack of interest.
-  Old and stalled [PRs are sometimes archived][archived-pull-requests] with the
-  "State: archived" label, maybe one of them is also about the same topic.
-
-* The Pull Request title should reflect what it is about and be in the same form
-  as the [commit conventions].
-
-* Each Pull Request form uses a template that is there to help
-  maintainers understand your contribution and help them in testing it.
-  Please fill each section with as much information as possible.
-
-* We recommend that you leave the *'Allow edits from maintainers'* check box ticked.
-  This will allow maintainer finalizing your PR by pushing in your branch.
-  In general, this speeds up the PR merge in the main repository.
-  Note that this is not an obligation.
-
-* Remember that smaller PRs tend to be merged faster, so keep your changes as
-  concise as possible. They should be confined to a single explainable
-  change, and be runnable on their own. So don't hesitate to split your PRs
-  into smaller ones when possible.
-
-* Maintainers try their best to review every PR as fast as possible, but they
-  are also only human and it can happen that they miss a few PRs or might be
-  preoccupied with other PRs. If it happens that your PR receives no review for
-  a long time, don't hesitate to gently solicit a review by commenting or
-  by explicitly mentioning a maintainer that you know is knowledgeable in the
-  area of the PR. You can also advertise the PR on the [forum] and ask for a
-  review there.
-
-* Try to answer reviews as quickly as possible to speed up the review process
-  and avoid stalled PRs.
-
-[about-pull-requests]: https://help.github.com/articles/about-pull-requests/
-[development-models]: https://help.github.com/articles/creating-a-pull-request-from-a-fork
-[existing-pull-requests]: https://github.com/RIOT-OS/RIOT/pulls
-[archived-pull-requests]: https://github.com/RIOT-OS/RIOT/pulls?q=is:pr+label:"State:+archived"
-[uncrustify]: http://uncrustify.sourceforge.net
+1. Base your branch on the upstream `master` branch.
+2. Provide a clear and concise description of the changes introduced by the PR.
+3. Link any related issues or discussions.
+4. Ensure all CI tests pass.
+5. Address feedback from reviewers in a timely manner.
 
 ## Writing Documentation
 [writing-documentation]: #writing-documentation
@@ -244,6 +209,7 @@ development workflow on GitHub.
 [git-scm-getting-started]: https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository
 
 ### Setup your local RIOT repository
+[setup-your-local-riot-repository]: #setup-your-local-riot-repository
 
 Before you start modifying code, you need to fork the RIOT upstream repository
 from the [RIOT main GitHub page][riot-github].
@@ -276,6 +242,7 @@ also that it is up-to-date with the upstream repository.
 [riot-github]: https://github.com/RIOT-OS/RIOT
 
 ### Work on branches
+[work-on-branches]: #work-on-branches
 
 Avoid opening a PR from the `master` branch of your fork to the master branch of
 the RIOT upstream repository: update your master branch and start a new branch
@@ -295,6 +262,7 @@ git push origin <your branch>
 ```
 
 ### Add fixup commits during review
+[add-fixup-commits-during-review]: #add-fixup-commits-during-review
 
 To keep the history of changes easier to track for reviewers, it is recommended
 to push your review request updates in fixup commits.
@@ -311,6 +279,7 @@ git commit --fixup <prefix2 commit hash>
 ```
 
 ### Squash commits after review
+[squash-commits-after-review]: #squash-commits-after-review
 
 During the course of a Pull Request, a lot of `fixup!` commits can accumulate.
 To keep the project commit history clean, these commits have to be combined
@@ -366,6 +335,7 @@ git push origin <your branch> --force-with-lease
 ```
 
 ### Manually rebasing
+[manually-rebasing]: #manually-rebasing
 
 A maintainer might ask you to rebase your Pull Request for various
 reasons. Sometimes the development on the `master` branch has progressed,
@@ -452,4 +422,5 @@ A good second step would be to go [through our tutorials][tutorials] with little
 to no help of an LLM. We are also happy to answer your questions about the
 tutorials, if you get stuck.
 
+[guide]: https://guide.riot-os.org/getting_started/
 [tutorials]: https://github.com/riot-os/tutorials
